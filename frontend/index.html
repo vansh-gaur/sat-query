@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAT Query — Satellite Data Query System</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header>
+  <h1>SAT Query</h1>
+  <p class="subtitle">Satellite Data Query System &middot; query real satellite catalogues by satellite, date, place &amp; cloud cover</p>
+  <p id="health" class="health">Checking server&hellip;</p>
+</header>
+
+<main>
+  <section class="card" aria-label="Query form">
+    <h2>1. Ask a question</h2>
+    <form id="query-form">
+      <label>Dataset
+        <select id="dataset" name="dataset"></select>
+      </label>
+      <label>Place (sets the bounding box)
+        <select id="place" name="place"></select>
+      </label>
+      <div class="row">
+        <label>Start date <input id="start-date" type="date" required></label>
+        <label>End date <input id="end-date" type="date" required></label>
+      </div>
+      <fieldset>
+        <legend>Bounding box (decimal degrees, WGS-84)</legend>
+        <div class="row four">
+          <label>West <input id="west" type="number" step="0.01" required></label>
+          <label>South <input id="south" type="number" step="0.01" required></label>
+          <label>East <input id="east" type="number" step="0.01" required></label>
+          <label>North <input id="north" type="number" step="0.01" required></label>
+        </div>
+      </fieldset>
+      <div class="row">
+        <label>Max cloud cover (%) <input id="cloud" type="number" min="0" max="100" placeholder="e.g. 20"></label>
+        <label>Limit <input id="limit" type="number" min="1" max="50" value="10"></label>
+      </div>
+      <label>Or type it (optional)
+        <input id="text-query" type="text" placeholder="sentinel-2 mohali 2026-01-01..2026-01-31 cloud&lt;20">
+      </label>
+      <div class="actions">
+        <button type="submit">Search satellite data</button>
+        <button type="button" id="sample-btn" class="secondary">Use sample query</button>
+      </div>
+    </form>
+    <p class="hint">Try the sample queries: <span id="sample-queries"></span></p>
+  </section>
+
+  <section class="card" aria-label="Results">
+    <h2>2. Results</h2>
+    <p id="status" class="status">No query yet. Run a search to see real catalogue results here.</p>
+    <p id="warning" class="warning" hidden></p>
+    <div id="results"></div>
+    <details id="json-details" hidden>
+      <summary>Raw JSON response</summary>
+      <pre id="raw-json"></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-label="About the data">
+    <h2>About the data</h2>
+    <ul>
+      <li><strong>Live</strong> results come from real catalogues: NASA CMR (Landsat / MODIS, keyless search) and the Copernicus Data Space Ecosystem (Sentinel-1 / -2, keyless search). Downloading files needs a free account — see the README.</li>
+      <li><strong>Sample</strong> results are clearly labelled <span class="badge sample">SAMPLE</span> and are only used when you are offline or a live provider fails. They are not real satellite scenes.</li>
+      <li>Indian data (INSAT-3D via ISRO MOSDAC) is listed in the dataset catalogue, but needs MOSDAC SSO credentials — it is not a live search in this build. See README / RESEARCH.md.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>SAT Query &middot; Built by Vansh Gaur, Chandigarh University</p>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

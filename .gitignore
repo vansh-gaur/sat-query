@@ -1,0 +1,25 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+# Secrets & local config — never commit real credentials
+.env
+.env.local
+# Test / coverage artefacts
+.pytest_cache/
+.coverage
+htmlcov/
+# OS / editor artefacts
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+# Tool caches
+.mypy_cache/
+.ruff_cache/
